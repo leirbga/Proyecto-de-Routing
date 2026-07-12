@@ -1,12 +1,14 @@
 const express = require('express');
 const app = express();
-
-const {inforCursos} = require('./cursos.js');
+const {inforCursos} = require('./cursos/cursos.js');
 
 
 //routers
+
+const routerProgramacion = require('./routers/programacion.js');
 app.use('/cursos/programacion', routerProgramacion);
 
+const routerMatematica = require('./routers/matematicas.js');
 app.use('/cursos/matematicas', routerMatematica);
 
 
@@ -19,10 +21,6 @@ app.get('/', (request, response) => {
 app.get('/cursos', (request, response) =>{
     response.send(JSON.stringify(inforCursos));
 });
-
-//programacion
-
-//matematicas
 
 const PUERTO = process.env.PORT || 3000;
 

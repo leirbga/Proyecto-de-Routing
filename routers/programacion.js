@@ -1,13 +1,14 @@
 const express = require('express');
+const {programacion} = require('../cursos/cursos.js').inforCursos;
 const routerProgramacion = express.Router();
 
 routerProgramacion.get('/', (request, response) =>{
-    response.send(JSON.stringify(inforCursos.programacion));
+    response.send(JSON.stringify(programacion));
 });
 
 routerProgramacion.get('/:lenguaje', (request, response) =>{
     const lenguaje = request.params.lenguaje;
-    const resultados = inforCursos.programacion.filter(curso => curso.lenguaje === lenguaje);
+    const resultados = programacion.filter(curso => curso.lenguaje === lenguaje);
 
     if (resultados.length === 0){
         return response.status(404).send(`No se encontraron cursos de ${lenguaje}`);
@@ -26,7 +27,7 @@ routerProgramacion.get('/:lenguaje/:nivel', (request, response) =>{
     const lenguaje = request.params.lenguaje;
     const nivel = request.params.nivel;
 
-    const resultados = inforCursos.programacion.filter(curso => curso.lenguaje === lenguaje && curso.nivel === nivel);
+    const resultados = programacion.filter(curso => curso.lenguaje === lenguaje && curso.nivel === nivel);
 
     if (resultados.length === 0){
         return response.status(404).send(`No se encontraron cursos de ${lenguaje} de nivel ${nivel}`);
@@ -34,3 +35,6 @@ routerProgramacion.get('/:lenguaje/:nivel', (request, response) =>{
 
     response.send(JSON.stringify(resultados));
 });
+
+
+module.exports.routerProgramacion = routerProgramacion;
