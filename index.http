@@ -1,0 +1,37 @@
+POST http://localhost:3000/cursos/matematicas HTTP/1.1
+Content-Type: application/json
+
+{
+     "id": ,
+     "titulo": "",
+     "tema": "",
+     "vistas": ,
+     "nivel": ""
+}
+
+###
+
+PUT http://localhost:3000/cursos/matematicas/ HTTP/1.1
+Content-Type: application/json
+
+{
+     "id": ,
+     "titulo": "",
+     "tema": "",
+     "vistas": ,
+     "nivel": ""
+}
+
+###
+
+PATCH http://localhost:3000/cursos/matematicas/ HTTP/1.1
+Content-Type: application/json
+
+{
+     "tema": "",
+     "vistas": 
+}
+
+###
+
+DELETE http://localhost:3000/cursos/matematicas/ HTTP/1.1
